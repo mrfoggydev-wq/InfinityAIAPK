@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InfinityAI</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2448d8">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+<h1>✦ InfinityAI</h1>
+<button id="new" class="main">＋ Новый чат</button>
+<div id="sessions"></div>
+<div>Усилие
+<select id="effort"><option value="1">Низкое (расход 1)</option><option value="2">Среднее (расход 2)</option><option value="3">Высокое (расход 4)</option></select>
+<p id="limit" role="status"></p>
+<input id="promo" type="password" autocomplete="off" placeholder="Код снятия лимита">
+<button id="promoOk">Применить</button></div>
+<details><summary>Плагины</summary><div id="plugins"></div></details>
+<details hidden><summary>API-ключи</summary>
+<input id="keyName" placeholder="Название ключа">
+<button id="create">Создать ключ</button>
+<input id="newKey" readonly hidden aria-label="Новый ключ, показывается один раз">
+<div id="keys"></div>
+</details>
+<button data-doc="privacy">Политика конфиденциальности</button>
+<button data-doc="terms">Пользовательское соглашение</button>
+</aside>
+<dialog id="privacy"><h2>Политика конфиденциальности</h2>
+<p><b>Что хранится на вашем устройстве:</b> чаты и настройки в браузере; в версии для телефона API-ключей нет. Сайт размещён на GitHub Pages, и GitHub получает технические данные о посещении.</p>
+<p><b>Что отправляется внешним сервисам:</b></p>
+<ul><li>Pollinations: сообщения, часть истории чата, текст открытых страниц и распознанный с фото текст, описания картинок.</li>
+<li>Википедия: поисковые запросы.</li><li>Jina Reader: присланные ссылки.</li><li>MyMemory: описание картинки для перевода, если модель не ответила.</li>
+<li>jsDelivr: отсюда загружается модуль чтения фото. Само фото обрабатывается на вашем устройстве; модель распознавания скачивается с Hugging Face, а описание и текст с фото отправляются в Pollinations.</li></ul>
+<p>У этих сервисов свои правила хранения данных. Не отправляйте пароли, документы и личные сведения.</p>
+<p><b>Удаление:</b> чаты удаляются в боковой панели. Это не удаляет данные, уже полученные внешними сервисами.</p>
+<p><b>Контакт владельца:</b> [укажите почту]</p>
+<form method="dialog"><button>Закрыть</button></form></dialog>
+<dialog id="terms"><h2>Пользовательское соглашение</h2>
+<ul><li>Пользуясь InfinityAI, вы принимаете эти условия и политику конфиденциальности.</li>
+<li>Ответы, код и картинки создаются ИИ и могут быть ошибочными. Проверяйте их, особенно по вопросам здоровья, права и денег.</li>
+<li>Запрещено использовать приложение для незаконных действий, вреда людям и нарушения чужих прав.</li>
+<li>Доступ ограничен лимитом, который восстанавливается каждые 30 минут.</li>
+<li>Внешние сервисы могут быть недоступны или изменить условия.</li>
+<li>Приложение предоставляется как есть, без гарантий, в пределах, допускаемых законом.</li></ul>
+<p><b>Владелец:</b> [укажите имя и почту]</p>
+<form method="dialog"><button>Закрыть</button></form></dialog>
+<main>
+<button id="menu" aria-label="Меню">☰ Чаты и настройки</button>
+<div class="row"><label>Модель <select id="version"><option value="2.0">Print 2.0 (новая)</option><option value="1.0">Print 1.0 (прошлая, быстрее)</option></select></label><small>для телефона</small></div>
+<div id="log" aria-live="polite"></div>
+<div class="row quota"><span id="limitTop" role="status"></span><meter id="meter" min="0" max="1" value="1" aria-label="Остаток лимита"></meter></div>
+<div class="row"><input id="input" placeholder="Спросите что-нибудь, «нарисуй …» или пришлите ссылку"><button id="send" class="main">➤</button></div>
+<div class="row">
+<label class="btn" id="photoBtn">📷 Картинка<input id="photo" type="file" accept="image/*" hidden></label>
+<label class="btn" id="solveBtn">📚 Решить по фото<input id="solve" type="file" accept="image/*" hidden></label>
+<label><input id="voice" type="checkbox"> Озвучивать</label>
+<button id="clear">Очистить чат</button>
+</div>
+</main>
+<script src="model.js"></script>
+<script src="dict.js"></script>
+<script src="facts.js"></script>
+<script src="weights.js"></script>
+<script src="web.js"></script>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
