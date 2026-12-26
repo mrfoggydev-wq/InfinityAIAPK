@@ -164,3 +164,39 @@ $('log').addEventListener('click', () => document.body.classList.remove('open'))
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 showLimit();
 setInterval(showLimit, 30000);
+
+// Файлы, личные инструкции, сохранение чата
+{
+  const aside = document.querySelector('aside'), row = $('clear').parentElement;
+  const box = make('details'), area = make('textarea');
+  area.rows = 4;
+  area.style.width = '100%';
+  area.placeholder = 'Например: отвечай коротко, я учусь в школе';
+  area.value = store('instructions') || '';
+  area.oninput = () => store('instructions', area.value);
+  box.append(make('summary', 'Мои инструкции'), area);
+  aside.insertBefore(box, aside.querySelector('[data-doc]'));
+
+  const label = make('label', '📎 Файл', 'btn'), input = make('input');
+  input.type = 'file';
+  input.hidden = true;
+  input.accept = '.txt,.md,.csv,.json,.html,.css,.js,.py,.java,.cpp,.c,.cs';
+  input.onchange = async () => {
+    const f = input.files[0];
+    input.value = '';
+    if (!f || $('send').disabled) return;
+    if (f.size > 100000) return show('bot', 'Файл слишком большой: нужен текстовый файл до 100 КБ.');
+    lastPage = await f.text();
+    show('bot', `Файл «${f.name}» прикреплён. Задайте вопрос по нему.` + (lastPage.length > 6000 ? ' Файл длинный, модель увидит только начало.' : ''));
+  };
+  label.append(input);
+
+  const save = make('button', 'Сохранить чат');
+  save.onclick = () => {
+    const a = make('a');
+    a.href = URL.createObjectURL(new Blob([history.map(([w, t]) => (w === 'me' ? 'Я: ' : 'InfinityAI: ') + t).join('\n\n')], { type: 'text/plain' }));
+    a.download = 'chat.txt';
+    a.click();
+  };
+  row.append(label, save);
+}
