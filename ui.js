@@ -98,7 +98,7 @@ if (sessions.length) open_(sessions[0]); else newSession();
 
 // Лимит: 400 единиц на 30 минут. Чем выше усилие, тем больше расход
 const LIMIT = 400, WINDOW = 30 * 60 * 1000, COST = { 1: 1, 2: 2, 3: 4 }, UNLOCK = 'bb9cc7a0559ba13f1c6c1ab0762ccc80ad1bee840c8a4cf8c256b5c34ea3abfe'; // хеш, а не сам код
-let effort = store('effort2') || 1; // по умолчанию быстрый режим
+let effort = store('effort2') || 2; // по умолчанию быстрый режим
 version = store('version') || '2.0';
 let quota = store('quota') || { start: Date.now(), used: 0 };
 let unlimited = store('unlimited') === true;
